@@ -22,10 +22,12 @@ export function useSettings(orgId: string | null) {
       return
     }
 
+    const currentOrgId = orgId // Capture for async callback
+
     async function fetchSettings() {
       try {
         setLoading(true)
-        const data = await getSettings(orgId)
+        const data = await getSettings(currentOrgId)
         setSettings(data)
         setError(null)
       } catch (err) {
@@ -113,10 +115,12 @@ export function useApiKeys(orgId: string | null) {
       return
     }
 
+    const currentOrgId = orgId // Capture for async callback
+
     async function fetchApiKeys() {
       try {
         setLoading(true)
-        const data = await getApiKeys(orgId)
+        const data = await getApiKeys(currentOrgId)
         setApiKeys(data)
         setError(null)
       } catch (err) {

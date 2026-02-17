@@ -72,16 +72,17 @@ export function MiniCalendar({
   const weekDays = ["S", "M", "T", "W", "T", "F", "S"];
 
   return (
-    <div className="bg-slate-800 rounded-lg p-3">
+    <div className="bg-card rounded-lg p-3 border border-border">
       {/* Header */}
       <div className="flex items-center justify-between mb-3">
         <button
           onClick={navigatePrev}
-          className="p-1 hover:bg-slate-700 rounded text-slate-400 hover:text-white transition-colors"
+          className="p-1 hover:bg-muted rounded text-muted-foreground hover:text-foreground transition-colors"
+          aria-label="Previous month"
         >
           <ChevronLeft className="w-4 h-4" />
         </button>
-        <span className="text-sm font-medium text-white">
+        <span className="text-sm font-medium text-foreground">
           {currentDate.toLocaleDateString("en-US", {
             month: "short",
             year: "numeric",
@@ -89,7 +90,8 @@ export function MiniCalendar({
         </span>
         <button
           onClick={navigateNext}
-          className="p-1 hover:bg-slate-700 rounded text-slate-400 hover:text-white transition-colors"
+          className="p-1 hover:bg-muted rounded text-muted-foreground hover:text-foreground transition-colors"
+          aria-label="Next month"
         >
           <ChevronRight className="w-4 h-4" />
         </button>
@@ -100,7 +102,7 @@ export function MiniCalendar({
         {weekDays.map((day, idx) => (
           <div
             key={idx}
-            className="text-center text-xs text-slate-500 font-medium"
+            className="text-center text-xs text-muted-foreground font-medium"
           >
             {day}
           </div>
@@ -128,10 +130,10 @@ export function MiniCalendar({
               onClick={() => handleDateClick(date)}
               className={cn(
                 "relative min-h-[28px] p-0.5 rounded text-center cursor-pointer transition-colors",
-                isCurrentMonth ? "text-slate-300" : "text-slate-600",
+                isCurrentMonth ? "text-foreground" : "text-muted-foreground",
                 isToday && "bg-primary/20",
                 isSelected && "bg-primary text-primary-foreground",
-                !isSelected && "hover:bg-slate-700"
+                !isSelected && "hover:bg-muted"
               )}
             >
               <span
@@ -150,11 +152,11 @@ export function MiniCalendar({
                       onClick={(e) => handleEventClick(event, e)}
                       className={cn(
                         "w-1 h-1 rounded-full",
-                        event.event_type === "meeting" && "bg-blue-400",
-                        event.event_type === "call" && "bg-green-400",
-                        event.event_type === "deadline" && "bg-red-400",
-                        event.event_type === "reminder" && "bg-yellow-400",
-                        event.event_type === "other" && "bg-purple-400"
+                        event.event_type === "meeting" && "bg-accent-blue",
+                        event.event_type === "call" && "bg-accent-green",
+                        event.event_type === "deadline" && "bg-accent-red",
+                        event.event_type === "reminder" && "bg-accent-orange",
+                        event.event_type === "other" && "bg-accent-purple"
                       )}
                     />
                   ))}

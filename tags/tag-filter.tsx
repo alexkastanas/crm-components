@@ -172,8 +172,8 @@ export function TagPicker({ tags, selectedTags, onChange, className }: TagPicker
                 style={{
                   backgroundColor: `${tag.color}20`,
                   color: tag.color,
-                  ringColor: isSelected ? tag.color : undefined,
-                }}
+                  ["--tw-ring-color" as any]: isSelected ? tag.color : undefined,
+                } as React.CSSProperties}
               >
                 {isSelected && (
                   <svg className="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
