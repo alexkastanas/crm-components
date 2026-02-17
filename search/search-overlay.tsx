@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect, useRef, useCallback } from "react";
-import { Search, X, User, Building2, DollarSign, Clock, ArrowRight } from "lucide-react";
+import { Search, X, User, Building2, DollarSign, Clock, ArrowRight, Loader2 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import {
   globalSearch,
@@ -10,7 +10,7 @@ import {
   clearRecentSearches,
   highlightText,
   type SearchResult,
-} from "@/lib/search";
+} from "./search";
 
 interface SearchOverlayProps {
   isOpen: boolean;
@@ -133,18 +133,23 @@ export function SearchOverlay({ isOpen, onClose }: SearchOverlayProps) {
       <div
         className="fixed inset-0 bg-black/50 backdrop-blur-sm"
         onClick={onClose}
+        aria-hidden="true"
       />
 
       {/* Search Modal */}
-      <div className="relative w-full max-w-2xl mx-4 bg-card rounded-xl shadow-2xl border border-border overflow-hidden">
+      <div 
+        className="relative w-full max-w-2xl mx-4 bg-card rounded-xl shadow-2xl border border-border overflow-hidden"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Search"
+      >
         {/* Search Input */}
         <div className="flex items-center px-4 py-3 border-b border-border">
-          <Search
-            className={cn(
-              "w-5 h-5 transition-colors",
-              isLoading ? "animate-spin text-muted-foreground" : "text-muted-foreground"
-            )}
-          />
+          {isLoading ? (
+            <Loader2 className="w-5 h-5 animate-spin text-muted-foreground" />
+          ) : (
+            <Search className="w-5 h-5 text-muted-foreground" />
+          )}
           <input
             ref={inputRef}
             type="text"
@@ -153,6 +158,9 @@ export function SearchOverlay({ isOpen, onClose }: SearchOverlayProps) {
             onKeyDown={handleKeyDown}
             placeholder="Search contacts, companies, deals..."
             className="flex-1 ml-3 bg-transparent border-none outline-none text-foreground placeholder:text-muted-foreground"
+            aria-label="Search input"
+            aria-autocomplete="list"
+            aria-controls="search-results"
           />
           <kbd className="hidden sm:inline-flex h-6 items-center gap-1 rounded border border-border bg-muted px-2 text-xs text-muted-foreground">
             ESC
@@ -161,6 +169,7 @@ export function SearchOverlay({ isOpen, onClose }: SearchOverlayProps) {
             <button
               onClick={() => setQuery("")}
               className="ml-2 p-1 hover:bg-muted rounded"
+              aria-label="Clear search"
             >
               <X className="w-4 h-4 text-muted-foreground" />
             </button>
@@ -168,11 +177,11 @@ export function SearchOverlay({ isOpen, onClose }: SearchOverlayProps) {
         </div>
 
         {/* Results */}
-        <div className="max-h-[60vh] overflow-y-auto">
+        <div id="search-results" className="max-h-[60vh] overflow-y-auto">
           {query ? (
             // Search results
             results.length > 0 ? (
-              <div className="py-2">
+              <div className="py-2" role="listbox">
                 {results.map((result, index) => {
                   const Icon = resultIcons[result.type];
                   const colorClass = resultColors[result.type];
@@ -186,6 +195,8 @@ export function SearchOverlay({ isOpen, onClose }: SearchOverlayProps) {
                         "w-full flex items-center gap-3 px-4 py-3 text-left transition-colors",
                         isSelected ? "bg-muted" : "hover:bg-muted/50"
                       )}
+                      role="option"
+                      aria-selected={isSelected}
                     >
                       <div className={cn("p-2 rounded-lg", colorClass)}>
                         <Icon className="w-4 h-4" />
@@ -210,7 +221,7 @@ export function SearchOverlay({ isOpen, onClose }: SearchOverlayProps) {
               </div>
             ) : (
               // No results
-              <div className="py-12 text-center">
+              <div className="py-12 text-center" role="status">
                 <p className="text-muted-foreground">No results found for "{query}"</p>
                 <p className="text-sm text-muted-foreground mt-1">
                   Try a different search term
@@ -220,7 +231,7 @@ export function SearchOverlay({ isOpen, onClose }: SearchOverlayProps) {
           ) : (
             // Recent searches
             recentSearches.length > 0 ? (
-              <div className="py-2">
+              <div className="py-2" role="listbox" aria-label="Recent searches">
                 <div className="flex items-center justify-between px-4 py-2">
                   <p className="text-xs font-medium text-muted-foreground uppercase tracking-wide">
                     Recent Searches
@@ -242,6 +253,8 @@ export function SearchOverlay({ isOpen, onClose }: SearchOverlayProps) {
                         "w-full flex items-center gap-3 px-4 py-2 text-left transition-colors",
                         isSelected ? "bg-muted" : "hover:bg-muted/50"
                       )}
+                      role="option"
+                      aria-selected={isSelected}
                     >
                       <Clock className="w-4 h-4 text-muted-foreground" />
                       <span className="flex-1 text-foreground">{recent}</span>

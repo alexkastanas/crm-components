@@ -1,5 +1,5 @@
 import { cn } from '@/lib/utils'
-import { LucideIcon, Plus, Search, UserPlus, Building2, DollarSign, FileText } from 'lucide-react'
+import { LucideIcon, Plus, UserPlus, Building2, DollarSign, FileText } from 'lucide-react'
 
 interface QuickAction {
   id: string
@@ -29,7 +29,10 @@ export function QuickActionsWidget({
     <div className={cn("card", className)}>
       <div className="flex items-center justify-between p-5 border-b border-border">
         <h2 className="font-semibold">Quick Actions</h2>
-        <button className="p-1.5 rounded-lg hover:bg-muted transition-colors">
+        <button 
+          className="p-1.5 rounded-lg hover:bg-muted transition-colors"
+          aria-label="Add new item"
+        >
           <Plus className="w-4 h-4 text-muted-foreground" />
         </button>
       </div>
@@ -49,10 +52,10 @@ export function QuickActionsWidget({
           >
             <div className={cn(
               "p-2 rounded-lg",
-              action.color === 'blue' && "bg-blue-500/10 text-blue-500",
-              action.color === 'green' && "bg-green-500/10 text-green-500",
-              action.color === 'orange' && "bg-orange-500/10 text-orange-500",
-              action.color === 'purple' && "bg-purple-500/10 text-purple-500"
+              action.color === 'blue' && "bg-blue-50 dark:bg-blue-950 text-blue-600 dark:text-blue-400",
+              action.color === 'green' && "bg-green-50 dark:bg-green-950 text-green-600 dark:text-green-400",
+              action.color === 'orange' && "bg-orange-50 dark:bg-orange-950 text-orange-600 dark:text-orange-400",
+              action.color === 'purple' && "bg-purple-50 dark:bg-purple-950 text-purple-600 dark:text-purple-400"
             )}>
               <action.icon className="w-4 h-4" />
             </div>

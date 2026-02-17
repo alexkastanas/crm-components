@@ -6,6 +6,7 @@ import {
   getRecentActivities, 
   formatActivityAction 
 } from './utils'
+import { cn } from '@/lib/utils'
 
 interface ActivityLogProps {
   limit?: number
@@ -29,7 +30,6 @@ export function ActivityLog({
         setActivities(data)
       } catch (err) {
         setError('Failed to load activities')
-        console.error(err)
       } finally {
         setLoading(false)
       }
@@ -74,7 +74,7 @@ export function ActivityLog({
     return (
       <div className="activity-log">
         {showHeader && <h3 className="activity-log-header">Recent Activity</h3>}
-        <div className="activity-log-loading">
+        <div className="activity-log-loading" role="status" aria-label="Loading activities">
           <div className="activity-spinner" />
           <span>Loading activities...</span>
         </div>
@@ -86,7 +86,7 @@ export function ActivityLog({
     return (
       <div className="activity-log">
         {showHeader && <h3 className="activity-log-header">Recent Activity</h3>}
-        <div className="activity-log-error">{error}</div>
+        <div className="activity-log-error" role="alert">{error}</div>
       </div>
     )
   }
@@ -100,18 +100,18 @@ export function ActivityLog({
           No activities yet
         </div>
       ) : (
-        <ul className={`activity-list ${compact ? 'compact' : ''}`}>
+        <ul className={cn("activity-list", compact && "compact")} role="list" aria-label="Activity feed">
           {activities.map((activity) => (
             <li key={activity.id} className="activity-item">
               <div className="activity-avatar">
                 {activity.profiles?.avatar_url ? (
                   <img 
                     src={activity.profiles.avatar_url} 
-                    alt={getUserDisplay(activity)}
+                    alt=""
                     className="avatar-image"
                   />
                 ) : (
-                  <span className="avatar-fallback">
+                  <span className="avatar-fallback" aria-hidden="true">
                     {getInitials(getUserDisplay(activity))}
                   </span>
                 )}
@@ -140,8 +140,8 @@ export function ActivityLog({
 
       <style jsx>{`
         .activity-log {
-          background: #fff;
-          border: 1px solid #e5e7eb;
+          background: var(--card);
+          border: 1px solid var(--border);
           border-radius: 8px;
           overflow: hidden;
         }
@@ -151,9 +151,9 @@ export function ActivityLog({
           margin: 0;
           font-size: 14px;
           font-weight: 600;
-          color: #374151;
-          border-bottom: 1px solid #e5e7eb;
-          background: #f9fafb;
+          color: var(--card-foreground);
+          border-bottom: 1px solid var(--border);
+          background: var(--muted);
         }
         
         .activity-list {
@@ -167,7 +167,7 @@ export function ActivityLog({
           align-items: flex-start;
           gap: 12px;
           padding: 12px 16px;
-          border-bottom: 1px solid #f3f4f6;
+          border-bottom: 1px solid var(--border);
         }
         
         .activity-item:last-child {
@@ -180,7 +180,7 @@ export function ActivityLog({
           height: 32px;
           border-radius: 50%;
           overflow: hidden;
-          background: #e5e7eb;
+          background: var(--muted);
         }
         
         .avatar-image {
@@ -197,7 +197,7 @@ export function ActivityLog({
           height: 100%;
           font-size: 12px;
           font-weight: 600;
-          color: #6b7280;
+          color: var(--muted-foreground);
         }
         
         .activity-content {
@@ -208,17 +208,17 @@ export function ActivityLog({
         .activity-text {
           margin: 0;
           font-size: 13px;
-          color: #374151;
+          color: var(--card-foreground);
           line-height: 1.4;
         }
         
         .activity-text strong {
           font-weight: 600;
-          color: #111827;
+          color: var(--foreground);
         }
         
         .activity-entity {
-          color: #6b7280;
+          color: var(--muted-foreground);
           font-style: italic;
         }
         
@@ -226,7 +226,7 @@ export function ActivityLog({
           display: block;
           margin-top: 2px;
           font-size: 11px;
-          color: #9ca3af;
+          color: var(--muted-foreground);
         }
         
         .activity-log-loading,
@@ -234,7 +234,7 @@ export function ActivityLog({
         .activity-log-empty {
           padding: 24px 16px;
           text-align: center;
-          color: #6b7280;
+          color: var(--muted-foreground);
           font-size: 13px;
         }
         
@@ -248,14 +248,14 @@ export function ActivityLog({
         .activity-spinner {
           width: 16px;
           height: 16px;
-          border: 2px solid #e5e7eb;
-          border-top-color: #3b82f6;
+          border: 2px solid var(--border);
+          border-top-color: var(--primary);
           border-radius: 50%;
           animation: spin 0.8s linear infinite;
         }
         
         .activity-log-error {
-          color: #dc2626;
+          color: var(--destructive);
         }
         
         .activity-list.compact .activity-item {

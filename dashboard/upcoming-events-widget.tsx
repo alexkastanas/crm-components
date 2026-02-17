@@ -39,6 +39,13 @@ const getEventColor = (type: string) => {
   }
 }
 
+const colorMap = {
+  blue: "bg-blue-50 dark:bg-blue-950 text-blue-600 dark:text-blue-400",
+  green: "bg-green-50 dark:bg-green-950 text-green-600 dark:text-green-400",
+  orange: "bg-orange-50 dark:bg-orange-950 text-orange-600 dark:text-orange-400",
+  purple: "bg-purple-50 dark:bg-purple-950 text-purple-600 dark:text-purple-400",
+}
+
 export function UpcomingEventsWidget({ 
   events = defaultEvents,
   className 
@@ -59,10 +66,7 @@ export function UpcomingEventsWidget({
             <div key={event.id} className="flex items-start gap-3 p-4">
               <div className={cn(
                 "p-2 rounded-lg",
-                color === 'blue' && "bg-blue-500/10 text-blue-500",
-                color === 'green' && "bg-green-500/10 text-green-500",
-                color === 'orange' && "bg-orange-500/10 text-orange-500",
-                color === 'purple' && "bg-purple-500/10 text-purple-500"
+                colorMap[color as keyof typeof colorMap]
               )}>
                 <Icon className="w-4 h-4" />
               </div>

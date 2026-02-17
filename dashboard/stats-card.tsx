@@ -11,11 +11,11 @@ interface StatsCardProps {
 }
 
 const colorMap = {
-  blue: "text-accent-blue bg-accent-blue/10",
-  green: "text-accent-green bg-accent-green/10",
-  orange: "text-accent-orange bg-accent-orange/10",
-  red: "text-accent-red bg-accent-red/10",
-  purple: "text-accent-purple bg-accent-purple/10",
+  blue: "text-blue-600 bg-blue-50 dark:text-blue-400 dark:bg-blue-950",
+  green: "text-green-600 bg-green-50 dark:text-green-400 dark:bg-green-950",
+  orange: "text-orange-600 bg-orange-50 dark:text-orange-400 dark:bg-orange-950",
+  red: "text-red-600 bg-red-50 dark:text-red-400 dark:bg-red-950",
+  purple: "text-purple-600 bg-purple-50 dark:text-purple-400 dark:bg-purple-950",
 };
 
 export function StatsCard({ 
@@ -35,8 +35,8 @@ export function StatsCard({
           {change && (
             <p className={cn(
               "text-xs font-medium mt-2",
-              changeType === "positive" && "text-accent-green",
-              changeType === "negative" && "text-accent-red",
+              changeType === "positive" && "text-green-600 dark:text-green-400",
+              changeType === "negative" && "text-red-600 dark:text-red-400",
               changeType === "neutral" && "text-muted-foreground"
             )}>
               {changeType === "positive" && "↑"}
